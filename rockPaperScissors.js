@@ -1,11 +1,11 @@
 function getComputerChoice(){
     let computerChoice = Math.floor(3*Math.random());
     if (computerChoice === 1){
-        return "Rock";
+        return "rock";
     } else if (computerChoice === 2) {
-        return "Paper";
+        return "paper";
     } else {
-        return "Scissors"
+        return "scissors"
     }
 }
 
@@ -17,34 +17,33 @@ return prompt("Type your move!");
 
 //console.log(getHumanChoice());
 
-
-
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-
 function playGame(){
 
     let humanScore = 0;
     let computerScore = 0; 
 
+
     function playRound(humanChoice , computerChoice){
-        if (humanChoice === "Rock" && computerChoice === "Paper") {
-            console.log("You lose! Paper beats Rock");
+
+        let newhumanChoice = humanChoice.toLowerCase();
+
+        if (newhumanChoice === "rock" && computerChoice === "paper") {
+            console.log("You lose! paper beats rock");
             computerScore++;
-        } else if (humanChoice === "Rock" && computerChoice === "Scissors") {
-            console.log("You win! Rock beats Scissors");
+        } else if (newhumanChoice === "rock" && computerChoice === "scissors") {
+            console.log("You win! rock beats scissors");
             humanScore++;
-        } else if (humanChoice === "Paper" && computerChoice === "Rock"){
-            console.log("You win! Paper beats Rock");
+        } else if (newhumanChoice === "paper" && computerChoice === "rock"){
+            console.log("You win! paper beats rock");
             humanScore++;
-        } else if (humanChoice === "Paper" && computerChoice === "Scissors") {
-            console.log("You loose! Scissors beats Paper");
+        } else if (newhumanChoice === "paper" && computerChoice === "scissors") {
+            console.log("You lose! scissors beats paper");
             computerScore++;
-        } else if (humanChoice === "Scissors" && computerChoice === "Rock"){
-            console.log("You loose! Rock beats Scissors");
+        } else if (newhumanChoice === "scissors" && computerChoice === "rock"){
+            console.log("You lose! rock beats scissors");
             computerScore++;
-        }  else if (humanChoice === "Scissors" && computerChoice === "Paper") {
-            console.log("You Win! Scissors beats Paper");
+        }  else if (newhumanChoice === "scissors" && computerChoice === "paper") {
+            console.log("You Win! scissors beats paper");
             humanScore++;
         } else {
             console.log("Its a TIE!");
@@ -52,17 +51,22 @@ function playGame(){
     }
 
     for (let round = 0; round < 5; round++) {
-    playRound(humanSelection, computerSelection);
+        let humanSelection = getHumanChoice();
+        let computerSelection = getComputerChoice();    
+        playRound(humanSelection, computerSelection);
     } 
 
-    return console.log("Human: " + humanScore + "Computer:" + computerScore);
+    let message;
+
     if (humanScore < computerScore) {
-        console.log("You lost the game!");
+        message = " You lost the game!";
     } else if (humanScore > computerScore) { 
-        console.log("You won the game!");
+        message = " You won the game!";
     } else {
-        console.log("Its a TIE!");
+        message = " Its a DRAW!";
     }
+    return console.log("Human: " + humanScore + " Computer: " + computerScore + message);
+    
 }
 
 playGame();
